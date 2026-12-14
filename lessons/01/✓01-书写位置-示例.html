@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>01 JS 的三种书写位置</title>
+
+  <!--
+    演示：head 里的脚本会「立刻执行」，
+    而此时下面的 <body> 还没被浏览器解析出来。
+    所以这里拿不到下面的元素（结果是 null）。
+  -->
+  <script>
+    console.log('head 脚本：现在能拿到 h1 吗？', document.getElementById('title'));
+  </script>
+</head>
+
+<body>
+  <h1 id="title">JS 的三种书写位置</h1>
+  <p id="out">这一行稍后会被 JS 改写。</p>
+
+  <!--
+    方式一：内部脚本（课程截图里的那种）
+    直接写在 HTML 里，用 <script> 包住代码。
+    放在 </body> 上面，是因为浏览器从上往下执行，
+    到这里时上面的元素都已经存在，JS 才拿得到它们。
+  -->
+  <script>
+    console.log('body 末尾脚本：h1 =', document.getElementById('title'));
+    document.getElementById('out').textContent = '这句话是内部脚本改的。';
+    alert('你好，我是内部 <script>');
+  </script>
+
+  <!--
+    方式二：外部脚本
+    代码放在另一个 .js 文件里，用 src 属性引进来。
+    好处：多个页面共用一份代码，HTML 也干净。
+  -->
+  <script src="✓01-书写位置-示例.js"></script>
+
+  <!--
+    方式三：行内脚本（不推荐，了解即可）
+    把 JS 直接塞进 HTML 属性里，和结构混在一起，难维护。
+  -->
+  <!-- <button onclick="alert('行内脚本')">点我</button> -->
+</body>
+</html>
